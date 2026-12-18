@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高中數學智慧題庫與互動排行榜系統</title>
+    
+    <!-- KaTeX CSS 引入 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+            --warning: #d97706;
+            --warning-bg: #fef3c7;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #eef2ff 50%, #e0f2fe 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: rgba(226, 232, 240, 0.9);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 20px 35px -10px rgba(79, 70, 229, 0.16);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.65;
+            margin: 0;
+            padding: 24px 16px 60px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        /* =========================================
+           頂部標題與導覽列
+        ========================================= */
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .badge-top {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            letter-spacing: 0.4px;
+        }
+
+        header h1 {
+            color: var(--text-main);
+            font-size: clamp(1.75rem, 4vw, 2.4rem);
+            font-weight: 800;
+            margin: 0 0 8px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #0f172a 20%, #4f46e5 85%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin: 0 auto;
+            max-width: 660px;
+        }
+
+        .top-control-bar {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .main-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .main-tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 9px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .main-tab-btn:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .main-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
+        .user-profile-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .user-profile-box label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .user-profile-box input {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            width: 125px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .user-profile-box input:focus {
+            border-color: var(--primary);
+        }
+
+        /* =========================================
+           視圖切換控制
+        ========================================= */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.28s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================
+           視圖一：考卷大廳
+        ========================================= */
+        .lobby-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-pill {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #cbd5e1;
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .exam-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exam-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(79, 70, 229, 0.35);
+        }
+
+        .exam-card:hover::before {
+            opacity: 1;
+        }
+
+        .tag-container {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .tag {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .tag.accent {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .tag.best-record {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .exam-card h3 {
+            margin: 0 0 6px 0;
+            color: var(--text-main);
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .exam-subtitle {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .exam-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin: 0 0 20px 0;
+            line-height: 1.55;
+        }
+
+        .enter-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: center;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .exam-card:hover .enter-btn {
+            background: var(--primary-hover);
+        }
+
+        .coming-soon-card {
+            background: rgba(255, 255, 255, 0.55);
+            border: 2px dashed #cbd5e1;
+            border-radius: 20px;
+            padding: 32px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .coming-soon-card:hover {
+            border-color: #94a3b8;
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .coming-soon-icon {
+            font-size: 2rem;
+            animation: bounce 2.2s infinite ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .coming-soon-text {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        /* =========================================
+           視圖二：排行榜 & 視圖三：個人成績單
+        ========================================= */
+        .panel-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .leaderboard-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .select-styled {
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .sort-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .sort-btn {
+            background: #f1f5f9;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sort-btn.active {
+            background: #e0e7ff;
+            color: var(--primary);
+            border-color: rgba(79, 70, 229, 0.3);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        table.data-table th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-weight: 700;
+            padding: 12px 14px;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        table.data-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        table.data-table tr.highlight-me {
+            background: rgba(79, 70, 229, 0.07);
+            font-weight: 600;
+        }
+
+        .rank-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-weight: 800;
+            font-size: 0.85rem;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .rank-1 { background: #fef08a; color: #854d0e; box-shadow: 0 2px 6px rgba(234, 179, 8, 0.3); }
+        .rank-2 { background: #e2e8f0; color: #334155; }
+        .rank-3 { background: #fed7aa; color: #9a3412; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-box {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .kpi-sub {
+            font-size: 0.78rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* =========================================
+           視圖四：刷題工作區 (Quiz Workspace)
+        ========================================= */
+        .quiz-top-hud {
+            position: sticky;
+            top: 12px;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .hud-widgets {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .focus-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            transition: all 0.3s;
+        }
+
+        .focus-badge.away-now {
+            background: #fef08a;
+            color: #854d0e;
+            border-color: #facc15;
+            animation: pulseWarn 1.2s infinite;
+        }
+
+        .focus-badge.warned {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+
+        .focus-badge.danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+
+        @keyframes pulseWarn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-mode-toggle {
+            background: rgba(255, 255, 255, 0.16);
+            border: none;
+            color: #e2e8f0;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .timer-mode-toggle:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .exam-header-banner {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .exam-header-banner h2 {
+            margin: 0 0 6px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .anti-spoiler-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #4338ca;
+            background: #e0e7ff;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .nav-bar {
+            display: flex;
+            gap: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: white;
+            color: var(--text-muted);
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .nav-btn.answered {
+            background-color: #eef2ff;
+            color: var(--primary);
+            border-color: #a5b4fc;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
+        .nav-btn.graded-correct {
+            background-color: var(--success-bg);
+            color: var(--success);
+            border-color: #86efac;
+        }
+
+        .nav-btn.graded-incorrect {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border-color: #fca5a5;
+        }
+
+        .nav-btn.active.graded-correct,
+        .nav-btn.active.graded-incorrect {
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.35);
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+
+        .question-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .question-meta {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .question-status-pill {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.75;
+            color: var(--text-main);
+        }
+
+        .question-image {
+            max-width: 100%;
+            max-height: 360px;
+            height: auto;
+            margin: 16px 0 22px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-sm);
+            display: block;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 18px;
+            background: white;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .option-item:hover:not(.disabled) {
+            background-color: #f8fafc;
+            border-color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        .option-item.selected {
+            background-color: #eef2ff;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .option-item.correct-highlight {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 700;
+        }
+
+        .option-item.wrong-highlight {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+        }
+
+        .option-item input {
+            margin-top: 4px;
+            accent-color: var(--primary);
+            width: 17px;
+            height: 17px;
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .input-group input {
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            width: min(100%, 320px);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: white;
+            font-weight: 600;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+        }
+
+        .quiz-footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .nav-step-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button.action-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+            transition: all 0.2s;
+        }
+
+        button.action-btn:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        button.action-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        button.action-btn.secondary {
+            background-color: white;
+            color: var(--text-main);
+            border: 1px solid #cbd5e1;
+            box-shadow: none;
+        }
+
+        button.action-btn.secondary:hover:not(:disabled) {
+            background-color: #f1f5f9;
+        }
+
+        button.action-btn.submit-exam {
+            background: linear-gradient(135deg, #16a34a, #059669);
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.28);
+        }
+
+        button.action-btn.submit-exam:hover {
+            filter: brightness(1.05);
+        }
+
+        .graded-feedback-banner {
+            margin-top: 22px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .graded-feedback-banner.correct {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .graded-feedback-banner.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .solution-box {
+            margin-top: 18px;
+            padding: 24px;
+            background-color: #f8fafc;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            border-left: 5px solid var(--primary);
+        }
+
+        .solution-box h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.08rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .solution-content {
+            color: #1e293b;
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        .result-summary-card {
+            background: linear-gradient(135deg, #ffffff 0%, #eef2ff 100%);
+            border: 2px solid #818cf8;
+            border-radius: 22px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .result-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .result-header h3 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .result-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .result-stat-item {
+            background: white;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .result-stat-item .label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .result-stat-item .val {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        /* =========================================
+           自訂提示彈窗與 Toast 通知
+        ========================================= */
+        .toast-banner {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-120%);
+            background: #1e293b;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            z-index: 9999;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 92vw;
+        }
+
+        .toast-banner.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-banner.warning {
+            background: #92400e;
+            border: 1px solid #f59e0b;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 20px;
+            padding: 26px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-box h4 {
+            margin: 0 0 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .modal-box p {
+            margin: 0 0 22px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 16px 12px 48px; }
+            .card { padding: 22px 18px; }
+            .top-control-bar { flex-direction: column; align-items: stretch; }
+            .user-profile-box { justify-content: space-between; }
+            .quiz-top-hud { flex-direction: column; align-items: stretch; }
+            .hud-widgets { justify-content: space-between; }
+        }
+    </style>
+
+    <!-- KaTeX JS 引入 -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+    <!-- 浮動 Toast 提示橫幅 -->
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">
+        <span id="toast-icon">🔔</span>
+        <span id="toast-msg">提示訊息</span>
+    </div>
+
+    <!-- 自訂確認對話框 -->
+    <div id="custom-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h4 id="modal-title">確認交卷</h4>
+            <p id="modal-body">確定要交卷嗎？</p>
+            <div class="modal-actions">
+                <button class="action-btn secondary" id="modal-cancel-btn">繼續作答</button>
+                <button class="action-btn" id="modal-confirm-btn">確定送出</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 頁首標題 -->
+        <header>
+            <div class="badge-top">✨ 高中數學智慧題庫 &times; 專注學習 &times; 跨裝置雲端排行榜</div>
+            <h1>高中數學智慧題庫與互動排行榜系統</h1>
+            <p>支援多校段考模組化擴充、防雷嚴謹詳解、番茄鐘專注防分心偵測，以及即時跨裝置雲端排行榜。</p>
+        </header>
+
+        <!-- 頂部導覽分頁與挑戰者暱稱設定 -->
+        <div class="top-control-bar" id="main-nav-bar">
+            <div class="main-tabs">
+                <button class="main-tab-btn active" data-tab="lobby" onclick="switchMainTab('lobby')">
+                    📚 考卷大廳
+                </button>
+                <button class="main-tab-btn" data-tab="leaderboard" onclick="switchMainTab('leaderboard')">
+                    🏆 全站互動排行榜
+                </button>
+                <button class="main-tab-btn" data-tab="history" onclick="switchMainTab('history')">
+                    📊 個人成績榜單
+                </button>
+            </div>
+
+            <div class="user-profile-box">
+                <label for="student-nickname">👤 挑戰者：</label>
+                <input type="text" id="student-nickname" maxlength="16" placeholder="輸入你的暱稱" onchange="saveUserProfile()">
+                <input type="text" id="student-school" maxlength="16" placeholder="學校/班級 (選填)" style="width: 135px;" onchange="saveUserProfile()">
+            </div>
+        </div>
+
+        <!-- 視圖一：考卷大廳 -->
+        <section id="view-lobby" class="view-section active">
+            <div class="lobby-toolbar">
+                <h2 class="section-title"><span>🎯</span> 選擇挑戰的學校與段考卷</h2>
+                <div class="filter-pills" id="school-filters">
+                    <button class="filter-pill active" onclick="filterExams('ALL', this)">全部考卷</button>
+                </div>
+            </div>
+
+            <div class="exam-grid" id="exam-grid"></div>
+
+            <div class="coming-soon-card">
+                <div class="coming-soon-icon">🐣</div>
+                <div class="coming-soon-text">更多學校段考題庫，陸續擴充中…</div>
+            </div>
+        </section>
+
+        <!-- 視圖二：全站互動排行榜 -->
+        <section id="view-leaderboard" class="view-section">
+            <div class="panel-card">
+                <div class="leaderboard-controls">
+                    <div>
+                        <label for="lb-exam-select" style="font-weight: 700; font-size: 0.9rem; margin-right: 8px;">篩選考卷：</label>
+                        <select id="lb-exam-select" class="select-styled" onchange="renderLeaderboard()">
+                            <option value="ALL">🌐 全站總合戰力榜</option>
+                        </select>
+                    </div>
+
+                    <div class="sort-tabs">
+                        <button class="sort-btn active" data-sort="power" onclick="setLeaderboardSort('power', this)">⚡ 綜合戰力積分</button>
+                        <button class="sort-btn" data-sort="accuracy" onclick="setLeaderboardSort('accuracy', this)">🎯 答題正確率</button>
+                        <button class="sort-btn" data-sort="speed" onclick="setLeaderboardSort('speed', this)">⏱️ 競速反應時間</button>
+                        <button class="sort-btn" data-sort="focus" onclick="setLeaderboardSort('focus', this)">🛡️ 零分心專注榜</button>
+                        <button class="sort-btn" onclick="syncCloudLeaderboard(true)" title="重新從雲端拉取最新全站成績">🔄 同步雲端</button>
+                    </div>
+                </div>
+                <div id="cloud-sync-status" style="font-size:0.82rem; color:#64748b; margin:-10px 0 14px; font-weight:600;"></div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 65px;">名次</th>
+                                <th>挑戰者</th>
+                                <th>挑戰考卷</th>
+                                <th>正確率</th>
+                                <th>平均反應時間</th>
+                                <th>專注守護 (切窗 / 離開)</th>
+                                <th>戰力積分</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 視圖三：個人成績單 -->
+        <section id="view-history" class="view-section">
+            <div class="kpi-grid" id="personal-kpi-grid"></div>
+
+            <div class="panel-card">
+                <div class="leaderboard-controls">
+                    <h3 class="section-title" style="font-size: 1.15rem;"><span>📜</span> 我的作答歷史紀錄</h3>
+                    <button class="action-btn secondary" style="padding: 7px 14px; font-size: 0.85rem;" onclick="confirmClearHistory()">🗑️ 清除個人紀錄</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>完成時間</th>
+                                <th>考卷名稱</th>
+                                <th>答對題數 / 正確率</th>
+                                <th>總耗時 (平均/題)</th>
+                                <th>專注評級 (切窗 / 離開秒數)</th>
+                                <th>戰力積分</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 視圖四：實際刷題工作區 -->
+        <section id="view-quiz" class="view-section">
+            <div class="quiz-top-hud">
+                <button class="back-btn" onclick="handleExitQuiz()">← 返回考卷大廳</button>
+
+                <div class="hud-widgets">
+                    <div id="focus-shield-badge" class="focus-badge" title="四重防護網：即時偵測跨瀏覽器視窗失焦、手機切 App、分頁切換與分割畫面縮放">
+                        <span id="focus-shield-icon">🛡️</span>
+                        <span id="focus-status-text">專注守護中｜切窗 0 次 · 離開 0s</span>
+                    </div>
+
+                    <div class="timer-pill">
+                        <span id="timer-icon">⏱️</span>
+                        <span id="timer-display">00:00</span>
+                        <button class="timer-mode-toggle" id="timer-mode-btn" onclick="toggleTimerMode()">切換番茄鐘</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exam-header-banner">
+                <h2 id="current-exam-title"></h2>
+                <div class="anti-spoiler-note" id="quiz-mode-indicator">
+                    🔒 防雷模式啟動中：作答期間答案與詳解已鎖定，交卷後立即解鎖詳解
+                </div>
+            </div>
+
+            <div id="result-summary-area" style="display: none;"></div>
+            <div class="nav-bar" id="nav-bar"></div>
+
+            <main>
+                <div class="card" id="question-card"></div>
+            </main>
+        </section>
+    </div>
+
+    <!-- 外部題庫載入 -->
+    <script src="data/questions.js" onerror="console.info('未偵測到外部 data/questions.js，將啟用內建範例題庫')"></script>
+    <script src="data/nankan_110_2.js" onerror="console.info('未偵測到外部 data/nankan_110_2.js，將啟用內建範例題庫')"></script>
+    <script src="data/wuling_111_1.js" onerror="console.info('未偵測到外部 data/wuling_111_1.js，將啟用內建範例題庫')"></script>
+
+    <script>
+        /* =====================================================================
+           1. 內建示範題庫 (Fallback)
+        ===================================================================== */
+        const FALLBACK_BANKS = {
+            tfg: [
+                {
+                    school: "北一女中",
+                    exam: "115學年度上學期高一第一次段考",
+                    type: "single_choice",
+                    question: "設實數 $x$ 滿足 $|x - 2| + |x + 4| = 8$，則所有滿足此方程式的 $x$ 值之和為下列何者？",
+                    image_path: "",
+                    options: ["$-2$", "$-1$", "$0$", "$1$", "$2$"],
+                    answer: "1",
+                    solution: "<strong>【解題關鍵】</strong>利用絕對值的幾何意義（數線上兩點距離）或分段討論求解。<br>" +
+                              "1. 在數線上，$|x - 2| + |x + 4|$ 表示點 $P(x)$ 到 $A(2)$ 與 $B(-4)$ 的距離總和。<br>" +
+                              "2. 計算兩定點距離：$\\overline{AB} = |2 - (-4)| = 6 < 8$，因此 $P(x)$ 必位於線段 $\\overline{AB}$ 的外側：<br>" +
+                              "&nbsp;&nbsp;&bull; 當 $x > 2$ 時，去絕對值得 $(x - 2) + (x + 4) = 8 \\Rightarrow 2x + 2 = 8 \\Rightarrow x = 3$。<br>" +
+                              "&nbsp;&nbsp;&bull; 當 $x < -4$ 時，去絕對值得 $(2 - x) + (-x - 4) = 8 \\Rightarrow -2x - 2 = 8 \\Rightarrow x = -5$。<br>" +
+                              "3. 所求兩根之和為 $3 + (-5) = -2$，故選 $(1)$。"
+                },
+                {
+                    school: "北一女中",
+                    exam: "115學年度上學期高一第一次段考",
+                    type: "multiple_choice",
+                    question: "已知 $a, b$ 為正實數，且滿足 $a + 2b = 12$，則下列敘述哪些正確？",
+                    image_path: "",
+                    options: [
+                        "$ab$ 的最大值為 $18$",
+                        "當 $ab$ 有最大值時，$a = 6, b = 3$",
+                        "$a^2 + 4b^2$ 的最小值為 $72$",
+                        "$\\frac{1}{a} + \\frac{2}{b}$ 的最小值為 $\\frac{3}{4}$",
+                        "$\\log_2 a + \\log_2 b$ 的最大值為 $1 + 2\\log_2 3$"
+                    ],
+                    answer: "1,2,3,5",
+                    solution: "<strong>【解題關鍵】</strong>綜合運用算幾不等式、柯西不等式與對數律。<br>" +
+                              "1. 由算幾不等式：$\\frac{a + 2b}{2} \\ge \\sqrt{a \\cdot 2b} \\Rightarrow 6 \\ge \\sqrt{2ab} \\Rightarrow ab \\le 18$，等號成立於 $a = 2b = 6$，即 $a=6, b=3$，故 $(1)(2)$ 正確。<br>" +
+                              "2. 由柯西不等式：$(a^2 + (2b)^2)(1^2 + 1^2) \\ge (a + 2b)^2 = 144 \\Rightarrow a^2 + 4b^2 \\ge 72$，故 $(3)$ 正確。<br>" +
+                              "3. $\\log_2 a + \\log_2 b = \\log_2(ab) \\le \\log_2 18 = \\log_2(2 \\times 3^2) = 1 + 2\\log_2 3$，故 $(5)$ 正確。"
+                },
+                {
+                    school: "北一女中",
+                    exam: "115學年度上學期高一第一次段考",
+                    type: "fill_in_blank",
+                    question: "化簡雙重根式 $\\sqrt{11 - 2\\sqrt{30}} + \\sqrt{7 - 4\\sqrt{3}}$ 的值為？（化簡格式範例：<code>2+sqrt(6)-sqrt(5)-sqrt(3)</code>）",
+                    image_path: "",
+                    options: [],
+                    answer: "2+sqrt(6)-sqrt(5)-sqrt(3)",
+                    solution: "<strong>【解題關鍵】</strong>利用雙重根式化簡公式 $\\sqrt{(a+b) - 2\\sqrt{ab}} = \\sqrt{a} - \\sqrt{b}$（其中 $a > b > 0$）。<br>" +
+                              "1. $\\sqrt{11 - 2\\sqrt{30}} = \\sqrt{6} - \\sqrt{5}$。<br>" +
+                              "2. $\\sqrt{7 - 4\\sqrt{3}} = \\sqrt{7 - 2\\sqrt{12}} = 2 - \\sqrt{3}$。<br>" +
+                              "3. 相加得 $2 + \\sqrt{6} - \\sqrt{5} - \\sqrt{3}$。"
+                }
+            ],
+            nankan: [
+                {
+                    school: "南崁高中",
+                    exam: "110學年度下學期高一第二次段考",
+                    type: "single_choice",
+                    question: "將「MATHEMATICS」一字中的所有字母重新排列，若規定所有母音（A, E, A, I）必須完全相鄰，則共有多少種不同的排法？",
+                    image_path: "",
+                    options: ["$15120$", "$30240$", "$60480$", "$7560$", "$90720$"],
+                    answer: "2",
+                    solution: "「MATHEMATICS」共有 $11$ 個字母，母音綁成一體與子音排列：$\\frac{8!}{2!2!} = 10080$。故依題意選 $(2)$。"
+                },
+                {
+                    school: "南崁高中",
+                    exam: "110學年度下學期高一第二次段考",
+                    type: "single_choice",
+                    question: "已知一等比數列 $\\langle a_n \\rangle$ 的前 $n$ 項和為 $S_n$，若 $S_{10} = 10$，$S_{20} = 30$，則 $S_{30}$ 的值為何？",
+                    image_path: "",
+                    options: ["$50$", "$60$", "$70$", "$80$", "$90$"],
+                    answer: "3",
+                    solution: "$S_{10}$、$S_{20} - S_{10}$、$S_{30} - S_{20}$ 成等比數列：$10, 20, 40$，故 $S_{30} = 30 + 40 = 70$，選 $(3)$。"
+                },
+                {
+                    school: "南崁高中",
+                    exam: "110學年度下學期高一第二次段考",
+                    type: "fill_in_blank",
+                    question: "從 $1$ 到 $100$ 的正整數中，任取一個數，此數為 $2$ 的倍數或 $3$ 的倍數之機率為？（請以最簡分數如 <code>67/100</code> 作答）",
+                    image_path: "",
+                    options: [],
+                    answer: "67/100",
+                    solution: "由排容原理：$n(A \\cup B) = 50 + 33 - 16 = 67$，故機率為 $\\frac{67}{100}$。"
+                }
+            ],
+            wuling: [
+                {
+                    school: "武陵高中",
+                    exam: "111學年度上學期高一第一次段考",
+                    type: "single_choice",
+                    question: "若 $3^x = 5^y = 15^z$，且 $xyz \\neq 0$，則 $\\frac{1}{x} + \\frac{1}{y} - \\frac{1}{z}$ 的值為下列何者？",
+                    image_path: "",
+                    options: ["$-1$", "$0$", "$1$", "$2$", "$15$"],
+                    answer: "2",
+                    solution: "令 $3^x = 5^y = 15^z = k$，則 $k^{1/x} \\cdot k^{1/y} = k^{1/z} \\Rightarrow \\frac{1}{x} + \\frac{1}{y} - \\frac{1}{z} = 0$，選 $(2)$。"
+                },
+                {
+                    school: "武陵高中",
+                    exam: "111學年度上學期高一第一次段考",
+                    type: "multiple_choice",
+                    question: "關於對數函數與指數方程式，下列哪些選項是正確的？",
+                    image_path: "",
+                    options: [
+                        "$\\log_2 3 > \\log_3 4$",
+                        "方程式 $4^x - 6 \\cdot 2^x + 8 = 0$ 的兩根之和為 $3$",
+                        "若 $\\log_{10} 2 \\approx 0.3010$，則 $2^{100}$ 為 $31$ 位數",
+                        "$\\log_3 5 \\cdot \\log_5 9 = 2$"
+                    ],
+                    answer: "1,2,3,4",
+                    solution: "四個選項皆正確，詳解請參考對數換底公式與指數代換法。"
+                },
+                {
+                    school: "武陵高中",
+                    exam: "111學年度上學期高一第一次段考",
+                    type: "fill_in_blank",
+                    question: "設 $x > 0$，若 $x + x^{-1} = 3$，則 $x^2 + x^{-2}$ 的值為？",
+                    image_path: "",
+                    options: [],
+                    answer: "7",
+                    solution: "兩邊平方得 $x^2 + 2 + x^{-2} = 9 \\Rightarrow x^2 + x^{-2} = 7$。"
+                }
+            ]
+        };
+
+        /* =====================================================================
+           2. 模組化考卷自動註冊中心
+        ===================================================================== */
+        window.MATH_EXAM_REGISTRY = window.MATH_EXAM_REGISTRY || {};
+
+        window.registerMathExam = function(key, configOrArray) {
+            if (Array.isArray(configOrArray)) {
+                const sample = configOrArray[0] || {};
+                const schoolName = sample.school || "精選高中";
+                const examName = sample.exam || "段考模擬題庫";
+                const hasImages = configOrArray.some(q => q.image_path && q.image_path.trim() !== "");
+                window.MATH_EXAM_REGISTRY[key] = {
+                    key: key,
+                    school: schoolName,
+                    title: `${schoolName}智慧題庫`,
+                    exam: examName,
+                    tags: [examName.slice(0, 6), `${configOrArray.length} 題`, ...(hasImages ? ["含圖形題"] : ["含詳解"])],
+                    desc: `收錄${schoolName}${examName}精選試題，支援防雷作答、專注守護與詳解。`,
+                    data: configOrArray
+                };
+            } else {
+                window.MATH_EXAM_REGISTRY[key] = { key, ...configOrArray };
+            }
+        };
+
+        function initExamRegistry() {
+            const tfgSource = (typeof questionData !== 'undefined' && Array.isArray(questionData)) ? questionData : FALLBACK_BANKS.tfg;
+            const tfgSample = tfgSource[0] || {};
+            registerMathExam('tfg', {
+                key: 'tfg',
+                school: tfgSample.school || "北一女中",
+                title: `${tfgSample.school || "北一女中"}智慧題庫`,
+                exam: tfgSample.exam || "115學年度上學期高一第一次段考",
+                tags: ["高一上學期", "第一次段考", `${tfgSource.length} 題`],
+                desc: "精選優質高一數學段考題庫，涵蓋實數、絕對值、算幾與柯西不等式，附完整詳解。",
+                data: tfgSource
+            });
+
+            const nankanSource = (typeof nankanData !== 'undefined' && Array.isArray(nankanData)) ? nankanData : FALLBACK_BANKS.nankan;
+            const nankanSample = nankanSource[0] || {};
+            const hasImages = nankanSource.some(q => q.image_path && q.image_path.trim() !== "");
+            registerMathExam('nankan', {
+                key: 'nankan',
+                school: nankanSample.school || "南崁高中",
+                title: `${nankanSample.school || "南崁高中"}數學段考題`,
+                exam: nankanSample.exam || "110學年度下學期高一第二次段考",
+                tags: ["高一下學期", "第二次段考", `${nankanSource.length} 題`, ...(hasImages ? ["含圖形題"] : ["排列組合與機率"])],
+                desc: "收錄經典段考題庫，深度解析數列級數、排列組合計數原理與古典機率。",
+                data: nankanSource
+            });
+
+            const wulingSource = (typeof wulingData !== 'undefined' && Array.isArray(wulingData)) ? wulingData : FALLBACK_BANKS.wuling;
+            const wulingSample = wulingSource[0] || {};
+            registerMathExam('wuling', {
+                key: 'wuling',
+                school: wulingSample.school || "武陵高中",
+                title: `${wulingSample.school || "武陵高中"}智慧題庫`,
+                exam: wulingSample.exam || "111學年度上學期高一第一次段考",
+                tags: ["高一上學期", "第一次段考", `${wulingSource.length} 題`, "指對數專題"],
+                desc: "收錄高一第一次段考核心試題，精熟實數、指數律、對數運算與不等式應用。",
+                data: wulingSource
+            });
+        }
+
+        function isPlaceholderSolution(rawSol) {
+            const s = (rawSol || "").trim();
+            return !s || s.includes("此處為詳解區預留位置") || s.includes("詳解待補") || s === "無";
+        }
+
+        function resolveQuestionSolution(q) {
+            const rawSol = (q.solution || "").trim();
+            if (!isPlaceholderSolution(rawSol)) return { html: rawSol };
+            return {
+                html: `<div style="color:#475569; background:#f1f5f9; padding:14px; border-radius:10px;">
+                        💡 本題詳解整理中，請先核對上方標準答案並自行驗算步驟！
+                       </div>`
+            };
+        }
+
+        /* =====================================================================
+           3. LocalStorage + Google 試算表跨裝置雲端排行榜管理
+        ===================================================================== */
+        const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbzjWQWw1218NmB1V4xwMsEOepKvx-9cvajIVKcPcMa1Dt5Kml7nwyijJ19XL1MQq5t3eA/exec';
+
+        const STORAGE_KEYS = {
+            NICKNAME: 'math_bank_nickname_v1',
+            SCHOOL: 'math_bank_school_v1',
+            RECORDS: 'math_bank_records_v2',
+            SEEDED: 'math_bank_seeded_v2'
+        };
+
+        let cloudRecordsCache = null;
+        let isCloudSyncing = false;
+
+        function getNickname() {
+            return localStorage.getItem(STORAGE_KEYS.NICKNAME) || '數理挑戰者';
+        }
+
+        function getUserSchool() {
+            return localStorage.getItem(STORAGE_KEYS.SCHOOL) || '';
+        }
+
+        function saveUserProfile() {
+            const nickEl = document.getElementById('student-nickname');
+            const schoolEl = document.getElementById('student-school');
+            const val = (nickEl ? nickEl.value.trim() : '') || '數理挑戰者';
+            const sch = schoolEl ? schoolEl.value.trim() : '';
+            localStorage.setItem(STORAGE_KEYS.NICKNAME, val);
+            localStorage.setItem(STORAGE_KEYS.SCHOOL, sch);
+            if (nickEl) nickEl.value = val;
+            showToast(`已更新挑戰者資料：${val}${sch ? '（' + sch + '）' : ''}`);
+        }
+
+        function ensureSeedBenchmarkData() {
+            if (localStorage.getItem(STORAGE_KEYS.SEEDED)) return;
+            const now = Date.now();
+            const samplePeers = [
+                {
+                    id: 'peer-1', nickname: '綠園微積分小天才', userSchool: '北一女中',
+                    examKey: 'tfg', examTitle: '北一女中智慧題庫', correctCount: 3, totalCount: 3,
+                    accuracy: 100, totalSeconds: 98, avgSeconds: 32.7, tabSwitches: 0, awaySeconds: 0,
+                    focusGrade: 'S級 絕對專注', powerScore: 1301, isUser: false, timestamp: now - 86400000 * 2
+                },
+                {
+                    id: 'peer-2', nickname: '桃高數理資優生', userSchool: '武陵高中',
+                    examKey: 'wuling', examTitle: '武陵高中智慧題庫', correctCount: 3, totalCount: 3,
+                    accuracy: 100, totalSeconds: 114, avgSeconds: 38.0, tabSwitches: 0, awaySeconds: 0,
+                    focusGrade: 'S級 絕對專注', powerScore: 1293, isUser: false, timestamp: now - 86400000 * 1.5
+                }
+            ];
+            localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(samplePeers));
+            localStorage.setItem(STORAGE_KEYS.SEEDED, 'true');
+        }
+
+        function getAllRecords() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function updateCloudStatusUI(text, color = '#64748b') {
+            const el = document.getElementById('cloud-sync-status');
+            if (el) {
+                el.textContent = text;
+                el.style.color = color;
+            }
+        }
+
+        async function syncCloudLeaderboard(showNotify = false) {
+            if (!CLOUD_API_URL) {
+                updateCloudStatusUI('ℹ️ 目前為單機展示模式（填入 CLOUD_API_URL 即可開啟跨裝置雲端排行榜）', '#64748b');
+                return;
+            }
+            if (isCloudSyncing) return;
+            isCloudSyncing = true;
+            updateCloudStatusUI('⏳ 正在從雲端同步最新全站排行...', '#4f46e5');
+
+            try {
+                const res = await fetch(CLOUD_API_URL, { method: 'GET' });
+                const json = await res.json();
+                if (json && json.ok && Array.isArray(json.records)) {
+                    const myIds = new Set(getAllRecords().filter(r => r.isUser).map(r => r.id));
+                    cloudRecordsCache = json.records.map(r => ({
+                        ...r,
+                        correctCount: Number(r.correctCount) || 0,
+                        totalCount: Number(r.totalCount) || 0,
+                        accuracy: Number(r.accuracy) || 0,
+                        totalSeconds: Number(r.totalSeconds) || 0,
+                        avgSeconds: Number(r.avgSeconds) || 0,
+                        tabSwitches: Number(r.tabSwitches) || 0,
+                        awaySeconds: Number(r.awaySeconds) || 0,
+                        powerScore: Number(r.powerScore) || 0,
+                        timestamp: Number(r.timestamp) || Date.now(),
+                        isUser: myIds.has(r.id)
+                    }));
+                    updateCloudStatusUI(`🟢 已連線雲端即時排行榜（共 ${cloudRecordsCache.length} 筆跨裝置紀錄）`, '#16a34a');
+                    if (showNotify) showToast('✅ 已同步最新全站雲端排行榜！');
+                    renderLeaderboard();
+                } else {
+                    throw new Error('回傳格式不正確');
+                }
+            } catch (err) {
+                console.warn('雲端排行榜同步失敗，改用本機紀錄：', err);
+                updateCloudStatusUI('⚠️ 雲端連線異常，目前暫時顯示本機快取紀錄', '#d97706');
+                if (showNotify) showToast('雲端同步失敗，已退回本機快取顯示', 'warning');
+            } finally {
+                isCloudSyncing = false;
+            }
+        }
+
+        async function uploadRecordToCloud(record) {
+            if (!CLOUD_API_URL) return;
+            try {
+                await fetch(CLOUD_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(record)
+                });
+                await syncCloudLeaderboard(false);
+            } catch (err) {
+                console.warn('成績上傳雲端失敗（已保存於本機）：', err);
+            }
+        }
+
+        function saveNewRecord(record) {
+            const list = getAllRecords();
+            list.unshift(record);
+            localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(list));
+            uploadRecordToCloud(record);
+        }
+
+        /* =====================================================================
+           4. 全域提示通知 (Toast) 與自訂確認視窗 (Modal)
+        ===================================================================== */
+        let toastTimeout = null;
+        function showToast(msg, type = 'info') {
+            const banner = document.getElementById('toast-banner');
+            const icon = document.getElementById('toast-icon');
+            const msgEl = document.getElementById('toast-msg');
+            if (!banner || !msgEl) return;
+
+            banner.classList.remove('warning', 'show');
+            if (type === 'warning') {
+                banner.classList.add('warning');
+                icon.textContent = '⚠️';
+            } else {
+                icon.textContent = '🔔';
+            }
+            msgEl.textContent = msg;
+            void banner.offsetWidth;
+            banner.classList.add('show');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => banner.classList.remove('show'), 3800);
+        }
+
+        function openConfirmModal(title, bodyText, confirmLabel, onConfirm) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = bodyText;
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            const cancelBtn = document.getElementById('modal-cancel-btn');
+
+            confirmBtn.textContent = confirmLabel || '確定';
+            modal.classList.add('open');
+
+            const closeModal = () => modal.classList.remove('open');
+            cancelBtn.onclick = closeModal;
+            confirmBtn.onclick = () => {
+                closeModal();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+        }
+
+        /* =====================================================================
+           5. 主分頁切換與考卷大廳渲染
+        ===================================================================== */
+        let currentSchoolFilter = 'ALL';
+
+        function switchMainTab(tabName) {
+            document.getElementById('main-nav-bar').style.display = 'flex';
+            document.querySelectorAll('.main-tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            const targetView = document.getElementById(`view-${tabName}`);
+            if (targetView) targetView.classList.add('active');
+
+            if (tabName === 'lobby') {
+                renderLobby();
+            } else if (tabName === 'leaderboard') {
+                renderLeaderboard();
+                if (CLOUD_API_URL) syncCloudLeaderboard(false);
+            } else if (tabName === 'history') {
+                renderPersonalHistory();
+            }
+        }
+
+        function buildLobbyFilters() {
+            const filterContainer = document.getElementById('school-filters');
+            const lbSelect = document.getElementById('lb-exam-select');
+            if (!filterContainer || !lbSelect) return;
+
+            const exams = Object.values(window.MATH_EXAM_REGISTRY);
+            const schools = [...new Set(exams.map(e => e.school))];
+
+            filterContainer.innerHTML = `<button class="filter-pill ${currentSchoolFilter === 'ALL' ? 'active' : ''}" onclick="filterExams('ALL', this)">全部考卷</button>`;
+            schools.forEach(school => {
+                const btn = document.createElement('button');
+                btn.className = `filter-pill ${currentSchoolFilter === school ? 'active' : ''}`;
+                btn.textContent = school;
+                btn.onclick = function() { filterExams(school, this); };
+                filterContainer.appendChild(btn);
+            });
+
+            const prevVal = lbSelect.value;
+            lbSelect.innerHTML = `<option value="ALL">🌐 全站總合戰力榜</option>`;
+            exams.forEach(ex => {
+                const opt = document.createElement('option');
+                opt.value = ex.key;
+                opt.textContent = `${ex.title} - ${ex.exam}`;
+                lbSelect.appendChild(opt);
+            });
+            if ([...lbSelect.options].some(o => o.value === prevVal)) {
+                lbSelect.value = prevVal;
+            }
+        }
+
+        function filterExams(school, btnEl) {
+            currentSchoolFilter = school;
+            document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderLobby();
+        }
+
+        function renderLobby() {
+            const grid = document.getElementById('exam-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const allRecords = getAllRecords().filter(r => r.isUser);
+            const exams = Object.values(window.MATH_EXAM_REGISTRY).filter(ex =>
+                currentSchoolFilter === 'ALL' || ex.school === currentSchoolFilter
+            );
+
+            exams.forEach(exam => {
+                const myBest = allRecords
+                    .filter(r => r.examKey === exam.key)
+                    .sort((a, b) => b.powerScore - a.powerScore)[0];
+
+                let tagsHtml = (exam.tags || []).map(t =>
+                    `<span class="tag ${t.includes('題') || t.includes('圖') ? 'accent' : ''}">${escapeHtml(t)}</span>`
+                ).join('');
+
+                if (myBest) {
+                    tagsHtml += `<span class="tag best-record">🏆 最佳 ${myBest.accuracy}% (⚡${myBest.powerScore})</span>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'exam-card';
+                card.onclick = () => startExam(exam.key);
+                card.innerHTML = `
+                    <div>
+                        <div class="tag-container">${tagsHtml}</div>
+                        <h3>${escapeHtml(exam.title)}</h3>
+                        <div class="exam-subtitle">${escapeHtml(exam.exam)}</div>
+                        <p>${escapeHtml(exam.desc)}</p>
+                    </div>
+                    <div class="enter-btn">進入防雷模擬測驗 →</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* =====================================================================
+           6. 測驗狀態、計時器與四重全平台專注守護
+        ===================================================================== */
+        let quizState = {
+            examKey: null, examConfig: null, questions: [], currentIndex: 0,
+            userAnswers: [], isSubmitted: false, reviewOnlyWrong: false,
+            timerInterval: null, elapsedSeconds: 0, timerMode: 'stopwatch',
+            pomodoroDuration: 25 * 60, tabSwitchCount: 0, awaySeconds: 0,
+            isCurrentlyAway: false, awayStartTimestamp: null,
+            lastViewportWidth: window.innerWidth, lastViewportHeight: window.innerHeight
+        };
+
+        function formatSeconds(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        }
+
+        function startQuizTimer() {
+            stopQuizTimer();
+            quizState.timerInterval = setInterval(() => {
+                if (quizState.isSubmitted) return;
+                quizState.elapsedSeconds++;
+                if (quizState.isCurrentlyAway && quizState.awayStartTimestamp) {
+                    const liveAway = Math.floor((Date.now() - quizState.awayStartTimestamp) / 1000);
+                    updateFocusBadgeUI(quizState.awaySeconds + liveAway, true);
+                }
+                if (!document.hasFocus() && !quizState.isCurrentlyAway) {
+                    markUserLeftExam('視窗失去焦點');
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function stopQuizTimer() {
+            if (quizState.timerInterval) {
+                clearInterval(quizState.timerInterval);
+                quizState.timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timer-display');
+            const icon = document.getElementById('timer-icon');
+            if (!display) return;
+            if (quizState.timerMode === 'stopwatch') {
+                icon.textContent = '⏱️';
+                display.textContent = formatSeconds(quizState.elapsedSeconds);
+            } else {
+                icon.textContent = '🍅';
+                const remaining = Math.max(0, quizState.pomodoroDuration - quizState.elapsedSeconds);
+                display.textContent = formatSeconds(remaining);
+                if (remaining === 0) {
+                    showToast('🍅 25 分鐘番茄鐘專注時間已到！建議交卷並休息 5 分鐘。', 'warning');
+                    quizState.timerMode = 'stopwatch';
+                    document.getElementById('timer-mode-btn').textContent = '切換番茄鐘';
+                }
+            }
+        }
+
+        function toggleTimerMode() {
+            const btn = document.getElementById('timer-mode-btn');
+            if (quizState.timerMode === 'stopwatch') {
+                quizState.timerMode = 'pomodoro';
+                btn.textContent = '切換正計時';
+                showToast('🍅 已切換為 25 分鐘番茄鐘倒數模式');
+            } else {
+                quizState.timerMode = 'stopwatch';
+                btn.textContent = '切換番茄鐘';
+                showToast('⏱️ 已切換為競速正計時碼表模式');
+            }
+            updateTimerDisplay();
+        }
+
+        function isQuizInProgress() {
+            const quizView = document.getElementById('view-quiz');
+            return quizView && quizView.classList.contains('active') && !quizState.isSubmitted;
+        }
+
+        function markUserLeftExam() {
+            if (!isQuizInProgress() || quizState.isCurrentlyAway) return;
+            quizState.isCurrentlyAway = true;
+            quizState.awayStartTimestamp = Date.now();
+            quizState.tabSwitchCount++;
+            updateFocusBadgeUI(quizState.awaySeconds, true);
+        }
+
+        function markUserReturnedToExam() {
+            if (!quizState.isCurrentlyAway) return;
+            const deltaSec = quizState.awayStartTimestamp
+                ? Math.max(1, Math.round((Date.now() - quizState.awayStartTimestamp) / 1000))
+                : 1;
+            quizState.awaySeconds += deltaSec;
+            quizState.isCurrentlyAway = false;
+            quizState.awayStartTimestamp = null;
+            updateFocusBadgeUI(quizState.awaySeconds, false);
+            if (isQuizInProgress()) {
+                showToast(`偵測到離開測驗畫面（累計切窗 ${quizState.tabSwitchCount} 次 · 離開 ${quizState.awaySeconds}s）！`, 'warning');
+            }
+        }
+
+        function updateFocusBadgeUI(totalAwaySec, isAwayNow) {
+            const badge = document.getElementById('focus-shield-badge');
+            const icon = document.getElementById('focus-shield-icon');
+            const text = document.getElementById('focus-status-text');
+            if (!badge || !text) return;
+
+            badge.classList.remove('away-now', 'warned', 'danger');
+            if (isAwayNow) {
+                badge.classList.add('away-now');
+                icon.textContent = '🚨';
+                text.textContent = `畫面離開中…｜切窗 ${quizState.tabSwitchCount} 次 · 離開 ${totalAwaySec}s`;
+            } else if (quizState.tabSwitchCount === 0) {
+                icon.textContent = '🛡️';
+                text.textContent = `專注守護中｜切窗 0 次 · 離開 0s`;
+            } else if (quizState.tabSwitchCount <= 2 && totalAwaySec <= 15) {
+                badge.classList.add('warned');
+                icon.textContent = '⚠️';
+                text.textContent = `輕微分心｜切窗 ${quizState.tabSwitchCount} 次 · 離開 ${totalAwaySec}s`;
+            } else {
+                badge.classList.add('danger');
+                icon.textContent = '🚨';
+                text.textContent = `頻繁切屏警示｜切窗 ${quizState.tabSwitchCount} 次 · 離開 ${totalAwaySec}s`;
+            }
+        }
+
+        function evaluateFocusRating(switches, awaySec) {
+            if (switches === 0 && awaySec === 0) return { grade: 'S級 絕對專注', bonus: 150, color: '#16a34a' };
+            if (switches === 1 && awaySec <= 5) return { grade: 'A級 高度專注', bonus: 60, color: '#2563eb' };
+            if (switches <= 2 && awaySec <= 20) return { grade: 'B級 輕微分心', bonus: -30, color: '#d97706' };
+            return { grade: 'C級 頻繁切屏', bonus: -120, color: '#dc2626' };
+        }
+
+        function setupFocusMonitors() {
+            document.addEventListener('visibilitychange', () => document.hidden ? markUserLeftExam() : markUserReturnedToExam());
+            window.addEventListener('blur', markUserLeftExam);
+            window.addEventListener('focus', markUserReturnedToExam);
+            window.addEventListener('pagehide', markUserLeftExam);
+            window.addEventListener('resize', () => {
+                if (!isQuizInProgress()) {
+                    quizState.lastViewportWidth = window.innerWidth;
+                    quizState.lastViewportHeight = window.innerHeight;
+                    return;
+                }
+                if (quizState.lastViewportWidth - window.innerWidth > 240 || quizState.lastViewportHeight - window.innerHeight > 240) {
+                    quizState.tabSwitchCount++;
+                    updateFocusBadgeUI(quizState.awaySeconds, false);
+                    showToast('偵測到視窗尺寸大幅縮小，已計入專注度紀錄！', 'warning');
+                }
+                quizState.lastViewportWidth = window.innerWidth;
+                quizState.lastViewportHeight = window.innerHeight;
+            });
+        }
+
+        /* =====================================================================
+           7. 測驗啟動與題目渲染
+        ===================================================================== */
+        function startExam(examKey) {
+            const exam = window.MATH_EXAM_REGISTRY[examKey];
+            if (!exam || !exam.data || exam.data.length === 0) {
+                showToast('找不到該考卷題目資料！', 'warning');
+                return;
+            }
+            Object.assign(quizState, {
+                examKey, examConfig: exam, questions: exam.data, currentIndex: 0,
+                userAnswers: new Array(exam.data.length).fill(''), isSubmitted: false,
+                reviewOnlyWrong: false, elapsedSeconds: 0, tabSwitchCount: 0, awaySeconds: 0,
+                isCurrentlyAway: false, awayStartTimestamp: null,
+                lastViewportWidth: window.innerWidth, lastViewportHeight: window.innerHeight
+            });
+
+            document.getElementById('main-nav-bar').style.display = 'none';
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('view-quiz').classList.add('active');
+            document.getElementById('current-exam-title').textContent = `${exam.title} － ${exam.exam}`;
+            document.getElementById('quiz-mode-indicator').innerHTML = `🔒 防雷模式啟動中：作答期間答案與詳解已鎖定，交卷後立即解鎖詳解`;
+            document.getElementById('result-summary-area').style.display = 'none';
+            document.getElementById('result-summary-area').innerHTML = '';
+
+            updateFocusBadgeUI(0, false);
+            updateTimerDisplay();
+            startQuizTimer();
+            renderQuestionCard();
+        }
+
+        function handleExitQuiz() {
+            if (!quizState.isSubmitted) {
+                openConfirmModal('確定離開測驗嗎？', '目前考卷尚未交卷，離開後本次作答進度與計時將會重置。', '離開測驗', () => {
+                    stopQuizTimer();
+                    switchMainTab('lobby');
+                });
+            } else {
+                stopQuizTimer();
+                switchMainTab('lobby');
+            }
+        }
+
+        function captureCurrentQuestionInput() {
+            if (quizState.isSubmitted) return;
+            const idx = quizState.currentIndex;
+            const q = quizState.questions[idx];
+            if (!q) return;
+            if (q.options && q.options.length > 0) {
+                const checked = document.querySelectorAll('input[name="user-opt"]:checked');
+                quizState.userAnswers[idx] = Array.from(checked).map(el => el.value).sort().join(',');
+            } else {
+                const inputEl = document.getElementById('user-answer');
+                if (inputEl) quizState.userAnswers[idx] = inputEl.value.trim();
+            }
+        }
+
+        function isQuestionCorrect(index) {
+            const q = quizState.questions[index];
+            const userAns = (quizState.userAnswers[index] || '').replace(/\s+/g, '');
+            const correctAns = (q.answer || '').replace(/\s+/g, '');
+            return Boolean(userAns) && userAns.toLowerCase() === correctAns.toLowerCase();
+        }
+
+        function renderQuestionNav() {
+            const navBar = document.getElementById('nav-bar');
+            navBar.innerHTML = '';
+            quizState.questions.forEach((q, idx) => {
+                if (quizState.isSubmitted && quizState.reviewOnlyWrong && isQuestionCorrect(idx)) return;
+                const btn = document.createElement('button');
+                let cls = 'nav-btn';
+                if (idx === quizState.currentIndex) cls += ' active';
+                if (quizState.isSubmitted) cls += isQuestionCorrect(idx) ? ' graded-correct' : ' graded-incorrect';
+                else if (quizState.userAnswers[idx]) cls += ' answered';
+                btn.className = cls;
+                btn.textContent = `第 ${idx + 1} 題`;
+                btn.onclick = () => {
+                    captureCurrentQuestionInput();
+                    quizState.currentIndex = idx;
+                    renderQuestionCard();
+                };
+                navBar.appendChild(btn);
+            });
+        }
+
+        function renderQuestionCard() {
+            renderQuestionNav();
+            const idx = quizState.currentIndex;
+            const q = quizState.questions[idx];
+            const card = document.getElementById('question-card');
+            const savedAns = quizState.userAnswers[idx] || '';
+
+            const typeLabel = q.type === "multiple_choice" ? "多重選擇題（全對才給分）"
+                : q.type === "fill_in_blank" ? "填充題" : "單一選擇題";
+
+            const imageHtml = (q.image_path && q.image_path.trim() !== "")
+                ? `<img src="${q.image_path}" alt="題目附圖" class="question-image" onerror="this.style.display='none'">` : '';
+
+            const statusPill = quizState.isSubmitted
+                ? (isQuestionCorrect(idx)
+                    ? `<span class="question-status-pill" style="background:#dcfce7;color:#166534;">✅ 本題答對</span>`
+                    : `<span class="question-status-pill" style="background:#fee2e2;color:#991b1b;">❌ 本題答錯</span>`)
+                : (savedAns
+                    ? `<span class="question-status-pill" style="background:#e0e7ff;color:#3730a3;">● 已作答</span>`
+                    : `<span class="question-status-pill">○ 尚未作答</span>`);
+
+            let interactiveHtml = '';
+            if (q.options && q.options.length > 0) {
+                const selectedList = savedAns ? savedAns.split(',') : [];
+                const correctList = quizState.isSubmitted ? q.answer.replace(/\s+/g, '').split(',') : [];
+                interactiveHtml = '<div class="options-list">' + q.options.map((opt, optIdx) => {
+                    const optNum = String(optIdx + 1);
+                    const inputType = q.type === "multiple_choice" ? "checkbox" : "radio";
+                    const isChecked = selectedList.includes(optNum);
+                    let optClass = 'option-item';
+                    if (quizState.isSubmitted) {
+                        optClass += ' disabled';
+                        if (correctList.includes(optNum)) optClass += ' correct-highlight';
+                        else if (isChecked) optClass += ' wrong-highlight';
+                    } else if (isChecked) optClass += ' selected';
+                    return `<label class="${optClass}">
+                        <input type="${inputType}" name="user-opt" value="${optNum}" ${isChecked ? 'checked' : ''} ${quizState.isSubmitted ? 'disabled' : ''} onchange="onOptionChange()">
+                        <span>(${optNum}) ${opt}</span>
+                    </label>`;
+                }).join('') + '</div>';
+            } else {
+                interactiveHtml = `<div class="input-group">
+                    <label for="user-answer" style="font-weight: 700;">你的答案：</label>
+                    <input type="text" id="user-answer" value="${escapeHtml(savedAns)}" placeholder="請輸入化簡後答案" ${quizState.isSubmitted ? 'disabled' : ''} oninput="captureCurrentQuestionInput(); renderQuestionNav();">
+                </div>`;
+            }
+
+            let postExamSection = '';
+            if (quizState.isSubmitted) {
+                const ok = isQuestionCorrect(idx);
+                const solInfo = resolveQuestionSolution(q);
+                postExamSection = `
+                    <div class="graded-feedback-banner ${ok ? 'correct' : 'incorrect'}">
+                        <div>${ok ? '🎉 恭喜答對！思路非常清晰。' : '💡 本題答錯，請對照下方詳解。'}</div>
+                        <div style="font-size: 0.9rem;">你的作答：<strong>${escapeHtml(savedAns || '（未作答）')}</strong> ｜ 標準答案：<strong>${escapeHtml(q.answer)}</strong></div>
+                    </div>
+                    <div class="solution-box">
+                        <h3>📘 【詳解】</h3>
+                        <div class="solution-content">${solInfo.html}</div>
+                    </div>`;
+            }
+
+            card.innerHTML = `
+                <div class="question-meta-row">
+                    <div class="question-meta">${q.school} &bull; ${q.exam} &bull; ${typeLabel}</div>
+                    ${statusPill}
+                </div>
+                <div class="question-title">第 ${idx + 1} 題：${q.question}</div>
+                ${imageHtml}
+                ${interactiveHtml}
+                <div class="quiz-footer-actions">
+                    <div class="nav-step-group">
+                        <button class="action-btn secondary" onclick="stepQuestion(-1)" ${idx === 0 ? 'disabled' : ''}>← 上一題</button>
+                        <button class="action-btn secondary" onclick="stepQuestion(1)" ${idx === quizState.questions.length - 1 ? 'disabled' : ''}>下一題 →</button>
+                    </div>
+                    ${!quizState.isSubmitted
+                        ? `<button class="action-btn submit-exam" onclick="handleSubmitExam()">✅ 交卷並立即批改</button>`
+                        : `<button class="action-btn" onclick="startExam('${quizState.examKey}')">🔄 重新挑戰本卷</button>`}
+                </div>
+                ${postExamSection}
+            `;
+            renderMath(card);
+        }
+
+        function onOptionChange() {
+            captureCurrentQuestionInput();
+            renderQuestionNav();
+            document.querySelectorAll('.option-item').forEach(label => {
+                const input = label.querySelector('input');
+                label.classList.toggle('selected', Boolean(input && input.checked));
+            });
+        }
+
+        function stepQuestion(delta) {
+            captureCurrentQuestionInput();
+            const nextIdx = quizState.currentIndex + delta;
+            if (nextIdx >= 0 && nextIdx < quizState.questions.length) {
+                quizState.currentIndex = nextIdx;
+                renderQuestionCard();
+            }
+        }
+
+        function handleSubmitExam() {
+            captureCurrentQuestionInput();
+            const unansweredCount = quizState.userAnswers.filter(a => !a || a.trim() === '').length;
+            openConfirmModal(
+                unansweredCount > 0 ? '尚有題目未作答' : '確認交卷並批改',
+                unansweredCount > 0 ? `你還有 ${unansweredCount} 題尚未填寫答案。確定現在交卷嗎？` : '所有題目皆已作答完畢！確定送出計算成績嗎？',
+                '確認交卷批改',
+                finalizeExamGrading
+            );
+        }
+
+        function finalizeExamGrading() {
+            if (quizState.isCurrentlyAway) markUserReturnedToExam();
+            stopQuizTimer();
+            quizState.isSubmitted = true;
+
+            const total = quizState.questions.length;
+            let correctCount = 0;
+            for (let i = 0; i < total; i++) if (isQuestionCorrect(i)) correctCount++;
+
+            const accuracy = Number(((correctCount / total) * 100).toFixed(1));
+            const totalSeconds = Math.max(1, quizState.elapsedSeconds);
+            const avgSeconds = Number((totalSeconds / total).toFixed(1));
+            const focusEval = evaluateFocusRating(quizState.tabSwitchCount, quizState.awaySeconds);
+            const powerScore = Math.max(0, Math.round((correctCount / total) * 1000 + (correctCount > 0 ? Math.max(0, Math.round(200 - avgSeconds * 1.5)) : 0) + focusEval.bonus));
+
+            const record = {
+                id: 'rec-' + Date.now(), nickname: getNickname(), userSchool: getUserSchool(),
+                examKey: quizState.examKey, examTitle: quizState.examConfig.title,
+                correctCount, totalCount: total, accuracy, totalSeconds, avgSeconds,
+                tabSwitches: quizState.tabSwitchCount, awaySeconds: quizState.awaySeconds,
+                focusGrade: focusEval.grade, powerScore, isUser: true, timestamp: Date.now()
+            };
+
+            saveNewRecord(record);
+            document.getElementById('quiz-mode-indicator').innerHTML = `🔓 <strong>批改完成</strong>：所有題目標準答案與詳解已全面解鎖！`;
+
+            const displayIdentity = record.userSchool ? `${escapeHtml(record.nickname)}（${escapeHtml(record.userSchool)}）` : escapeHtml(record.nickname);
+            const summaryArea = document.getElementById('result-summary-area');
+            summaryArea.style.display = 'block';
+            summaryArea.innerHTML = `
+                <div class="result-summary-card">
+                    <div class="result-header">
+                        <h3>🏆 測驗結算報告 － ${displayIdentity}</h3>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="action-btn secondary" style="padding:8px 14px; font-size:0.85rem;" onclick="toggleReviewWrongOnly(this)">🔍 只看錯題</button>
+                            <button class="action-btn" style="padding:8px 16px; font-size:0.85rem;" onclick="switchMainTab('leaderboard')">前往全站排行榜 →</button>
+                        </div>
+                    </div>
+                    <div class="result-stats-grid">
+                        <div class="result-stat-item"><div class="label">答題正確率</div><div class="val">${accuracy}% (${correctCount}/${total})</div></div>
+                        <div class="result-stat-item"><div class="label">總耗時 / 平均反應</div><div class="val">${formatSeconds(totalSeconds)} <span style="font-size:0.85rem;color:#64748b;">(${avgSeconds}s/題)</span></div></div>
+                        <div class="result-stat-item"><div class="label">全平台專注評級</div><div class="val" style="color:${focusEval.color}; font-size:1.15rem;">${focusEval.grade}<div style="font-size:0.78rem; color:#64748b; margin-top:2px;">切窗 ${record.tabSwitches} 次 · 離開 ${record.awaySeconds}s</div></div></div>
+                        <div class="result-stat-item"><div class="label">綜合戰力積分</div><div class="val">⚡ ${powerScore}</div></div>
+                    </div>
+                </div>`;
+
+            quizState.currentIndex = 0;
+            renderQuestionCard();
+            showToast(`批改完成！獲得 ${powerScore} 戰力積分（${focusEval.grade}），已同步上傳至雲端排行榜！`);
+        }
+
+        function toggleReviewWrongOnly(btn) {
+            quizState.reviewOnlyWrong = !quizState.reviewOnlyWrong;
+            btn.textContent = quizState.reviewOnlyWrong ? '📋 顯示全部題目' : '🔍 只看錯題';
+            if (quizState.reviewOnlyWrong) {
+                const firstWrong = quizState.questions.findIndex((_, i) => !isQuestionCorrect(i));
+                if (firstWrong === -1) {
+                    showToast('太強了！你本卷全對，沒有錯題喔！');
+                    quizState.reviewOnlyWrong = false;
+                    btn.textContent = '🔍 只看錯題';
+                    return;
+                }
+                quizState.currentIndex = firstWrong;
+            }
+            renderQuestionCard();
+        }
+
+        /* =====================================================================
+           8. 排行榜與個人成績單渲染
+        ===================================================================== */
+        let currentLeaderboardSort = 'power';
+
+        function setLeaderboardSort(sortKey, btnEl) {
+            currentLeaderboardSort = sortKey;
+            document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const selectedExam = document.getElementById('lb-exam-select').value;
+            const tbody = document.getElementById('leaderboard-tbody');
+            let records = (cloudRecordsCache && cloudRecordsCache.length > 0) ? [...cloudRecordsCache] : getAllRecords();
+
+            if (selectedExam !== 'ALL') records = records.filter(r => r.examKey === selectedExam);
+
+            records.sort((a, b) => {
+                if (currentLeaderboardSort === 'accuracy') return b.accuracy - a.accuracy || a.avgSeconds - b.avgSeconds;
+                if (currentLeaderboardSort === 'speed') return a.avgSeconds - b.avgSeconds || b.accuracy - a.accuracy;
+                if (currentLeaderboardSort === 'focus') return a.tabSwitches - b.tabSwitches || (a.awaySeconds || 0) - (b.awaySeconds || 0) || b.powerScore - a.powerScore;
+                return b.powerScore - a.powerScore;
+            });
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:#64748b;">此考卷目前尚無上榜紀錄，快去搶下第一個冠軍寶座吧！</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = records.map((r, index) => {
+                const rank = index + 1;
+                const rankCls = rank <= 3 ? `rank-badge rank-${rank}` : 'rank-badge';
+                const awaySec = r.awaySeconds || 0;
+                const focusBadge = (r.tabSwitches === 0 && awaySec === 0)
+                    ? `<span style="color:#16a34a; font-weight:700;">🛡️ 0 次 · 0s (S級)</span>`
+                    : `<span style="color:#d97706; font-weight:600;">⚠️ ${r.tabSwitches} 次 · ${awaySec}s</span>`;
+                const schoolTag = r.userSchool ? `<span style="color:#64748b; font-size:0.8rem; margin-left:4px;">(${escapeHtml(r.userSchool)})</span>` : '';
+
+                return `<tr class="${r.isUser ? 'highlight-me' : ''}">
+                    <td><span class="${rankCls}">${rank}</span></td>
+                    <td>${escapeHtml(r.nickname)}${schoolTag}${r.isUser ? '<span class="tag" style="margin-left:6px;">我</span>' : ''}</td>
+                    <td>${escapeHtml(r.examTitle)}</td>
+                    <td><strong>${r.accuracy}%</strong> <span style="color:#64748b;font-size:0.82rem;">(${r.correctCount}/${r.totalCount})</span></td>
+                    <td>${r.avgSeconds} 秒/題</td>
+                    <td>${focusBadge}</td>
+                    <td><strong style="color:var(--primary);">⚡ ${r.powerScore}</strong></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function renderPersonalHistory() {
+            const myRecords = getAllRecords().filter(r => r.isUser);
+            const kpiGrid = document.getElementById('personal-kpi-grid');
+            const tbody = document.getElementById('history-tbody');
+
+            if (myRecords.length === 0) {
+                kpiGrid.innerHTML = `
+                    <div class="kpi-box"><div class="kpi-label">累計完成考卷</div><div class="kpi-value">0 份</div><div class="kpi-sub">前往考卷大廳開始挑戰</div></div>
+                    <div class="kpi-box"><div class="kpi-label">平均答題正確率</div><div class="kpi-value">-- %</div><div class="kpi-sub">交卷後自動統計</div></div>
+                    <div class="kpi-box"><div class="kpi-label">平均每題反應時間</div><div class="kpi-value">-- 秒</div><div class="kpi-sub">追蹤解題熟練度</div></div>
+                    <div class="kpi-box"><div class="kpi-label">零分心 S級 專注率</div><div class="kpi-value">-- %</div><div class="kpi-sub">四重全平台專注守護</div></div>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:32px; color:#64748b;">尚無個人作答紀錄，點擊上方「📚 考卷大廳」選擇一份段考卷開始練習吧！</td></tr>`;
+                return;
+            }
+
+            const totalExams = myRecords.length;
+            const avgAcc = (myRecords.reduce((s, r) => s + r.accuracy, 0) / totalExams).toFixed(1);
+            const avgSpd = (myRecords.reduce((s, r) => s + r.avgSeconds, 0) / totalExams).toFixed(1);
+            const zeroDistractionRate = Math.round((myRecords.filter(r => r.tabSwitches === 0 && (r.awaySeconds || 0) === 0).length / totalExams) * 100);
+
+            kpiGrid.innerHTML = `
+                <div class="kpi-box"><div class="kpi-label">累計完成考卷</div><div class="kpi-value">${totalExams} 份</div><div class="kpi-sub">持續累積數學實戰經驗</div></div>
+                <div class="kpi-box"><div class="kpi-label">平均答題正確率</div><div class="kpi-value" style="color:var(--primary);">${avgAcc}%</div><div class="kpi-sub">穩健提升觀念掌握度</div></div>
+                <div class="kpi-box"><div class="kpi-label">平均每題反應時間</div><div class="kpi-value">${avgSpd} 秒</div><div class="kpi-sub">多維度競速指標</div></div>
+                <div class="kpi-box"><div class="kpi-label">零分心 S級 專注率</div><div class="kpi-value" style="color:#16a34a;">${zeroDistractionRate}%</div><div class="kpi-sub">全程不切窗、不失焦</div></div>`;
+
+            tbody.innerHTML = myRecords.map(r => {
+                const dateStr = new Date(r.timestamp).toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+                const awaySec = r.awaySeconds || 0;
+                const gradeLabel = r.focusGrade || (r.tabSwitches === 0 ? 'S級 絕對專注' : 'B級 輕微分心');
+                return `<tr>
+                    <td style="color:#64748b; font-size:0.85rem;">${dateStr}</td>
+                    <td><strong>${escapeHtml(r.examTitle)}</strong></td>
+                    <td>${r.correctCount} / ${r.totalCount} 題 (<strong>${r.accuracy}%</strong>)</td>
+                    <td>${formatSeconds(r.totalSeconds)} (${r.avgSeconds}s/題)</td>
+                    <td>${r.tabSwitches === 0 && awaySec === 0
+                        ? `<span style="color:#16a34a;font-weight:700;">🛡️ ${gradeLabel} (0次 · 0s)</span>`
+                        : `<span style="color:#d97706;font-weight:600;">⚠️ ${gradeLabel} (${r.tabSwitches}次 · ${awaySec}s)</span>`}</td>
+                    <td><strong style="color:var(--primary);">⚡ ${r.powerScore}</strong></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function confirmClearHistory() {
+            openConfirmModal('清除個人成績紀錄', '確定要清除瀏覽器中保存的所有個人刷題歷史紀錄嗎？', '確定清除', () => {
+                const peersOnly = getAllRecords().filter(r => !r.isUser);
+                localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(peersOnly));
+                renderPersonalHistory();
+                renderLeaderboard();
+                renderLobby();
+                showToast('已清除個人作答歷史紀錄');
+            });
+        }
+
+        /* =====================================================================
+           9. 工具函式與初始化
+        ===================================================================== */
+        function renderMath(targetEl = document.body) {
+            if (window.renderMathInElement) {
+                renderMathInElement(targetEl, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        window.onload = function() {
+            ensureSeedBenchmarkData();
+            document.getElementById('student-nickname').value = getNickname();
+            document.getElementById('student-school').value = getUserSchool();
+            initExamRegistry();
+            buildLobbyFilters();
+            renderLobby();
+            renderLeaderboard();
+            syncCloudLeaderboard(false);
+            setupFocusMonitors();
+            renderMath();
+        };
+    </script>
+</body>
+</html>
